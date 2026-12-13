@@ -67,7 +67,7 @@ fun MeScreen() {
                 ) {
                     LookThumb(l)
                     Spacer(Modifier.height(6.dp))
-                    T(l.title, 12.sp, if (on) U.peachSoft else U.textSoft, 600, maxLines = 1)
+                    T(l.title, 10.5.sp, if (on) U.peachSoft else U.textSoft, 600, maxLines = 1)
                 }
             }
         }

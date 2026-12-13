@@ -205,7 +205,7 @@ fun Wheel(values: List<Int>, value: Int, label: (Int) -> String, onChange: (Int)
     LaunchedEffect(center, st.isScrollInProgress) {
         if (!st.isScrollInProgress) values.getOrNull(center)?.let { if (it != cur) cb(it) }
     }
-    Box(Modifier.height(itemH * 3).width((big * 1.35).dp)) {
+    Box(Modifier.height(itemH * 3).width((big * 1.75).dp)) {
         LazyColumn(state = st, flingBehavior = fling, contentPadding = PaddingValues(vertical = itemH), horizontalAlignment = Alignment.CenterHorizontally) {
             items(values.size) { i ->
                 val sel = i == center
