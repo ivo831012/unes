@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="7.92" android:translateY="10.8">
+        <path android:pathData="M20,66a44,44 0,1 0,88 0a44,44 0,1 0,-88 0" android:fillAlpha="0.35">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="64" android:centerY="66" android:gradientRadius="44"
+                    android:startColor="#FFFFC49E" android:endColor="#00FF8A74" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M59,24a5,5 0,1 0,10 0a5,5 0,1 0,-10 0" android:strokeColor="#FFB3A4FF" android:strokeWidth="3.5" />
+        <path android:pathData="M46,38h36l-7,-9H53Z" android:fillColor="#FFB3A4FF" />
+        <path android:pathData="M57,38h14a12,12 0,0 1,12 12v28a12,12 0,0 1,-12 12h-14a12,12 0,0 1,-12 -12v-28a12,12 0,0 1,12 -12z"
+            android:fillColor="#10FFFFFF" android:strokeColor="#FFB3A4FF" android:strokeWidth="4" />
+        <path android:pathData="M48,64a16,16 0,1 0,32 0a16,16 0,1 0,-32 0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="64" android:centerY="64" android:gradientRadius="16"
+                    android:startColor="#CCFFE7C7" android:endColor="#00FF9F7C" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M70,72a10,10 0,1 1,-5 -18a8,8 0,0 0,5 18Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="55" android:startY="54" android:endX="72" android:endY="74"
+                    android:startColor="#FFFFC49E" android:endColor="#FFFF8A74" />
+            </aapt:attr>
+        </path>
+        <path android:pathData="M46.5,88h35a4.5,4.5 0,0 1,0 9h-35a4.5,4.5 0,0 1,0 -9z" android:fillColor="#FFB3A4FF" />
+    </group>
+</vector>
