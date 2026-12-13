@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Унес – концепция</title>
+<meta name="claude:search" content="Концепция и план за мобилно приложение за сън „Унес“: наука, будилник с плавни мелодии за съня, циркаден ритъм, вечерна подготовка, връзка със смарт часовник, структура на екраните, цветове и шрифтове. Тъмна нощна страница с кръгъл 24-часов циферблат, макет на телефон и палитри за избор. Прилича на продуктов бриф или design brief за приложение за сън.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#13112a;--bg2:#1c1938;--card:#221f42;--line:#35305e;--ink:#efeaff;--mute:#a9a2cf;--lilac:#a99cff;--peach:#ff9f7c;--rose:#f27ea5;--moon:#ffe7c7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,54px)}
+h2{font-size:clamp(25px,3.2vw,36px)}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--lilac)}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.num{font-family:"JetBrains Mono",monospace}
+.mute{color:var(--mute)}
+.lead{font-size:19px;color:#d9d3f5}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);background:#100e24;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 14px;border-radius:999px;background:var(--card)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--lilac);color:#13112a;outline:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero .tag{display:inline-block;background:var(--card);color:var(--moon);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#d9d3f5}
+.phone{width:min(340px,100%);margin:0 auto;aspect-ratio:9/18.5;border-radius:48px;padding:12px;background:#0b0a1a;box-shadow:0 40px 80px -30px #000,inset 0 0 0 2px #3a3566}
+.screen{height:100%;border-radius:38px;background:linear-gradient(180deg,#1f1b45,#15122e 60%);padding:22px 18px 14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.sbar{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.greet{margin-top:12px;font-family:Unbounded,sans-serif;font-size:17px}
+.greet small{display:block;font-family:Onest;font-size:13px;color:var(--mute);font-weight:400}
+.dial{margin:6px auto 0;width:100%;max-width:270px}
+.dial svg{width:100%;height:auto;display:block}
+.next{background:#2a2654;border-radius:22px;padding:12px 14px;display:flex;gap:12px;align-items:center;margin-top:auto}
+.next i{width:38px;height:38px;border-radius:14px;background:var(--peach);flex:none;display:grid;place-items:center}
+.next b{display:block;font-size:14px}.next span{font-size:12.5px;color:var(--mute)}
+.tabbar{margin-top:10px;display:flex;justify-content:space-around;align-items:center;background:#0f0d24cc;border-radius:26px;padding:8px}
+.tabbar s{width:22px;height:22px;border-radius:8px;background:#3b3570;text-decoration:none}
+.tabbar s.on{background:var(--lilac)}
+.tabbar u{width:46px;height:46px;border-radius:50%;background:var(--peach);display:block;box-shadow:0 0 0 6px #ff9f7c22}
+
+/* summary */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border-radius:26px;padding:22px}
+.card p:last-child{margin-bottom:0}
+.big{font-family:Unbounded,sans-serif;font-size:30px;color:var(--moon);display:block;margin-bottom:6px}
+
+/* timeline */
+.tl{display:grid;gap:10px;margin-top:20px}
+.row{display:grid;grid-template-columns:86px 18px minmax(0,1fr);gap:14px;align-items:start}
+.row .t{font-family:"JetBrains Mono",monospace;color:var(--moon);padding-top:2px;text-align:right}
+.row .d{width:14px;height:14px;border-radius:50%;margin-top:6px;background:var(--lilac);box-shadow:0 0 0 4px #a99cff22}
+.row.s .d{background:var(--peach);box-shadow:0 0 0 4px #ff9f7c22}
+.row b{display:block}
+.row span{color:var(--mute);font-size:15px}
+
+/* knowledge grid */
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:24px}
+.kg .card h3{display:flex;gap:10px;align-items:center}
+.kg ul{margin:8px 0 0;padding-left:18px;color:#d9d3f5;font-size:15.5px}
+.kg li{margin-bottom:6px}
+.kg .fig{font-family:Unbounded,sans-serif;color:var(--peach);font-size:22px;display:block;margin:4px 0 2px}
+.ico{width:34px;height:34px;flex:none}
+
+/* structure */
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:24px}
+.tab{background:var(--card);border-radius:24px;padding:18px}
+.tab.c{background:linear-gradient(160deg,#ff9f7c,#f27ea5);color:#1b1433}
+.tab.c .mute,.tab.c li{color:#2a1d3f}
+.tab h3{margin-bottom:4px}
+.tab ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:#d9d3f5}
+.flows{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.steps span{background:#2e2a5a;border-radius:999px;padding:5px 12px;font-size:14px}
+.steps span+span::before{content:"→ ";color:var(--mute)}
+
+/* data table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.lane{border-radius:26px;padding:22px;background:var(--card);position:relative}
+.lane em{font-style:normal;font-size:13px;background:#2e2a5a;border-radius:999px;padding:4px 10px;display:inline-block;margin-bottom:10px}
+.lane.p em{background:var(--lilac);color:#13112a}
+
+/* score bars */
+.bars{display:grid;gap:10px;margin-top:16px}
+.bar{display:grid;grid-template-columns:170px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:15px}
+.bar div{height:12px;border-radius:99px;background:#2e2a5a;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lilac),var(--rose))}
+
+/* palettes */
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.pal{border-radius:28px;padding:18px;background:var(--card)}
+.mini{border-radius:30px;padding:16px;aspect-ratio:9/12;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.mini .h{font-family:Unbounded,sans-serif;font-size:15px}
+.mini .ring{width:58%;aspect-ratio:1;border-radius:50%;margin:4px auto;position:relative}
+.mini .ring::after{content:"";position:absolute;inset:14%;border-radius:50%}
+.mini .ln{height:44px;border-radius:16px;display:flex;align-items:center;padding:0 12px;font-size:13px;gap:10px}
+.mini .btn{margin-top:auto;height:44px;border-radius:999px;display:grid;place-items:center;font-weight:700;font-size:14px}
+.sw{display:flex;gap:6px;margin:8px 0}
+.sw span{flex:1;height:34px;border-radius:12px;position:relative}
+.sw small{display:block;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mute);margin-top:38px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:24px;overflow:hidden;margin-top:20px}
+.phases div{padding:18px 16px;min-height:120px}
+.phases b{display:block;font-family:Unbounded,sans-serif;font-size:15px}
+.phases span{font-size:14px}
+.type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.type .card div{font-size:32px;line-height:1.1;margin:8px 0}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
+.road div{background:var(--card);border-radius:22px;padding:16px;border-top:4px solid var(--line)}
+.road div.now{border-top-color:var(--peach)}
+.road b{display:block;font-family:Unbounded,sans-serif;font-size:15px;margin-bottom:6px}
+.road span{font-size:14.5px;color:#d9d3f5}
+.q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.q .card b{color:var(--moon)}
+.wake{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:24px}
+.sun{background:linear-gradient(180deg,#2a1f55 0%,#7a4a8e 45%,#ff9f7c 85%,#ffd2b0 100%);align-items:center;text-align:center}
+.wt{margin-top:28px}.wt .num{font-family:Unbounded,sans-serif;font-size:56px;display:block;line-height:1}.wt small{color:#e7dcff;font-size:13px}
+.sunball{width:120px;height:120px;border-radius:50%;margin:auto;background:radial-gradient(circle,#fff3e6 0,#ffd2b0 45%,#ffd2b000 70%)}
+.wnote{font-size:13px;color:#3b2140;background:#ffffff55;border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.slide{width:100%;height:58px;border-radius:999px;background:#ffffff40;display:flex;align-items:center;gap:12px;padding:6px;color:#2a1626;font-weight:700;font-size:15px}
+.slide i{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;color:#7a4a8e}
+.snz{font-size:13px;color:#3b2140;margin-top:10px}
+.set{display:grid;gap:8px;margin-top:12px}
+.set div{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:12px 16px;font-size:15.5px}
+.set b{font-weight:500}.set span{color:var(--moon);text-align:right}
+.mel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.mel button{font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:20px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:64px}
+.mel button:focus-visible{outline:3px solid var(--lilac)}
+.mel button[aria-pressed=true]{border-color:var(--peach)}
+.mel i{width:36px;height:36px;border-radius:50%;background:var(--peach);color:#1b1433;display:grid;place-items:center;font-style:normal;flex:none;font-size:13px}
+.mel small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:820px){.wake{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+@media(max-width:980px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab.c{grid-column:1/-1}.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero,.three,.lanes,.pals,.type,.q{grid-template-columns:minmax(0,1fr)}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:120px minmax(0,1fr) 40px}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.row{grid-template-columns:62px 14px minmax(0,1fr);gap:10px}.road{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 4s ease-in-out infinite}@keyframes p{50%{opacity:.45}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Раздели">
+  <a href="#idea">Идея</a><a href="#den">Денят</a><a href="#nauka">Науката</a><a href="#struktura">Структура</a><a href="#chasovnik">Часовник</a><a href="#analiz">Анализ</a><a href="#budene">Събуждане</a><a href="#vizia">Визия</a><a href="#tech">Техника</a><a href="#plan">План</a><a href="#vaprosi">Въпроси</a>
+</nav>
+
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <span class="tag">Концепция · етап 0 · v0.3</span>
+      <h1>Унес – сънят започва още сутринта</h1>
+      <p class="lead">Повечето приложения за сън само мерят нощта. Унес подрежда целия ден около часа, в който искаш да станеш: кога светлина, кога последно кафе, кога вечеря, кога душ, кога екраните навън. После чете часовника и сутринта казва какво проработи.</p>
+      <p class="mute">Не трупа функции. На всеки екран има едно главно нещо, а най-важното винаги е под палеца.</p>
+      <div class="pills"><span>Циркаден циферблат</span><span>Вечерен ритуал стъпка по стъпка</span><span>Данни от часовника</span><span>Внос от скрийншот</span><span>Тема, която следва деня</span></div>
+    </div>
+    <div class="phone" role="img" aria-label="Макет на началния екран: 24-часов циферблат с прозорец за сън от 23:00 до 07:00 и следващата стъпка">
+      <div class="screen">
+        <div class="sbar"><span class="num">20:42</span><span>Тази вечер</span></div>
+        <div class="greet">Добър вечер<small>Сън в 23:00 · ставане в 07:00</small></div>
+        <div class="dial"><svg id="dial" viewBox="0 0 300 300"></svg></div>
+        <div class="next">
+          <i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1b1433" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 0 12 6 6 0 0 0 0-12Z"/><path d="M12 18v3M7 20h10"/></svg></i>
+          <div><b>След 18 мин: приглуши светлината</b><span>Мелатонинът започва да се покачва</span></div>
+        </div>
+        <div class="tabbar" aria-hidden="true"><s class="on"></s><s></s><u></u><s></s><s></s></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="idea">
+  <div class="wrap">
+    <h2>Три неща, по които се различава</h2>
+    <div class="three">
+      <div class="card"><span class="big">Ден → нощ</span><p>Планът започва от часа за ставане и се връща назад: сутрешна светлина, граница за кофеин, последно хранене, топъл душ, приглушаване, ритуал. Всяка стъпка идва като тиха подсказка навреме.</p></div>
+      <div class="card"><span class="big">Чете, после съветва</span><p>Взима съня, пулса, HRV и кислорода от часовника през Health Connect. Сравнява ги с твоята лична база, не със средни числа, и сменя плана за деня: по-ранен сън, по-лека тренировка, кратка дрямка.</p></div>
+      <div class="card"><span class="big">Учи какво ти действа</span><p>След около две седмици показва връзки с прост език: „В дните без кафе след 13:00 заспиваш с 14 мин по-бързо.“ Само когато данните наистина го показват.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="den">
+  <div class="wrap">
+    <h2>Денят, подреден около съня</h2>
+    <p>Пример за човек, който става в 07:00 и цели сън в 23:00. Приложението смята всичко само, щом смениш часа за ставане. Оранжевите точки са стъпките на вечерния ритуал.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band alt" id="nauka">
+  <div class="wrap">
+    <h2>Какво казва науката – и какво ще използваме</h2>
+    <p>Това е базата знания в приложението. Всяка подсказка води към такава карта с кратко „защо“. Числата са ориентировъчни; хората се различават и приложението ги нагажда според данните.</p>
+    <div class="kg" id="kg"></div>
+    <p class="mute" style="margin-top:20px">Източници за кофеина: <a href="https://www.pubmed.gov/36870101/">Gardiner и др., 2023, Sleep Medicine Reviews</a>. Останалите насоки са от общоприети препоръки (AASM, WHO, CBT-I протоколи) и ще бъдат с източник във всяка карта в приложението. Унес не е медицинско изделие.</p>
+    <h3 style="margin-top:40px;font-size:22px">Какво променихме след подкаста с д-р Чипев</h3>
+    <p class="mute">Сомнолог, гост в „<a href="https://www.youtube.com/watch?v=x699Yboi8Z8">Промени тези 7 навика, за да спиш по-добре</a>“ (ToTo Yotov). Минутата е в скоби.</p>
+    <div class="kg" id="pod"></div>
+  </div>
+</section>
+
+<section class="band" id="struktura">
+  <div class="wrap">
+    <h2>Структура: пет места, нищо излишно</h2>
+    <p>Долна плаваща лента с четири раздела и голям централен бутон. Всичко, което правиш всеки ден, е на най-много едно докосване. Настройките са скрити в „Аз“, защото се пипат рядко.</p>
+    <div class="tabs">
+      <div class="tab"><h3>Днес</h3><span class="mute">Начален екран</span><ul><li>Будилник: час и мелодия с едно докосване</li><li>Циркаден циферблат с „сега“</li><li>Следваща стъпка с отброяване</li><li>Оценка на нощта (едно число)</li><li>Препоръка за деня от часовника</li><li>„Уморен или сънлив?“ – NSDR или дрямка</li></ul></div>
+      <div class="tab"><h3>Сън</h3><span class="mute">Анализ</span><ul><li>Нощ: фази в %, пулс, HRV, SpO₂</li><li>Седмица / месец: тенденции</li><li>Регулярност и „социален джетлаг“</li><li>Открития: какво ти помага</li></ul></div>
+      <div class="tab c"><h3>Лека нощ</h3><span class="mute">Централен бутон</span><ul><li>Пуска вечерния ритуал на цял екран</li><li>Стъпки с плъзгане: дишане, списък, разтягане</li><li>Звуци и тъмен нощен екран – без часовник</li><li>Будилник с плавна мелодия и изгрев</li></ul></div>
+      <div class="tab"><h3>Наръчник</h3><span class="mute">Знания и практики</span><ul><li>Карти: светлина, храна, напитки, стая</li><li>Практики с таймер и анимация</li><li>Кратки програми (7 дни)</li></ul></div>
+      <div class="tab"><h3>Аз</h3><span class="mute">Профил и настройки</span><ul><li>Цел, хронотип, график</li><li>Часовник и внос</li><li>Известия (кои и кога)</li><li>Тема, обновяване, версия</li></ul></div>
+    </div>
+
+    <h3 style="margin-top:36px">Основните пътища</h3>
+    <div class="flows">
+      <div class="card"><b>Първо пускане (2 мин)</b><div class="steps"><span>Час за ставане</span><span>Хронотип – 5 въпроса</span><span>Навици: кафе, тренировки</span><span>Часовник</span><span>Известия</span><span>Готов план</span></div></div>
+      <div class="card"><b>Сутрин (3 докосвания)</b><div class="steps"><span>Как се наспа?</span><span>Сънища / събуждания</span><span>Нощта от часовника</span><span>План за деня</span></div></div>
+      <div class="card"><b>Вечер</b><div class="steps"><span>Подсказка</span><span>Лека нощ</span><span>Чеклист за стаята</span><span>Практика</span><span>Нощен режим</span></div></div>
+      <div class="card"><b>Внос от скрийншот</b><div class="steps"><span>Сподели от Mi Fitness</span><span>Разчитане на телефона</span><span>Потвърди числата</span><span>Записано</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="chasovnik">
+  <div class="wrap">
+    <h2>Връзка с часовника: три пътя, от най-добрия надолу</h2>
+    <div class="lanes">
+      <div class="lane p"><em>Основен</em><h3>Health Connect</h3><p>Вграденият в Android хъб за здравни данни. Mi Fitness, Zepp, Samsung Health, Fitbit и други пишат там; Унес само чете, с твоето разрешение. Автоматично, всяка сутрин след синхронизация на часовника.</p></div>
+      <div class="lane"><em>Резервен</em><h3>Скрийншот</h3><p>Споделяш екрана на съня от приложението на часовника. Текстът се разчита на самия телефон (ML Kit, без интернет), числата се попълват и ти само ги потвърждаваш. Ако разчитането не е сигурно, полето свети.</p></div>
+      <div class="lane"><em>Винаги</em><h3>Ръчно, с плъзгане</h3><p>Два плъзгача на циферблата: кога заспа, кога стана. Плюс оценка на усещането. Без писане.</p></div>
+    </div>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Данни от часовника</th><th>За какво служат</th><th>Пример за подсказка</th></tr></thead>
+      <tbody id="dt"></tbody>
+    </table>
+    </div>
+    <p class="mute" style="margin-top:14px">Mi Fitness записва сън в Health Connect след синхронизация с часовника, не в реално време (<a href="https://www.fitmesh.fit/en/blog/xiaomi-amazfit-health-connect-data-dashboard">fitmesh</a>, <a href="https://www.mi.com/global/support/faq/details/KA-547713/">Xiaomi FAQ</a>). Затова сутрешният екран ще подканва „Синхронизирай часовника“, ако нощта още липсва. Стресът (HRV-индекс на Xiaomi) не е стандартен в Health Connect – ще го смятаме сами от суровия HRV, ако го има.</p>
+  </div>
+</section>
+
+<section class="band" id="analiz">
+  <div class="wrap">
+    <h2>Оценката на нощта: едно число, обяснено</h2>
+    <p>От 0 до 100, с разбивка. Всяка част се сравнява с твоята база от последните 14 нощи. Под числото винаги има едно изречение: защо е такова и какво да направиш днес.</p>
+    <div class="bars" id="bars"></div>
+    <div class="three" style="margin-top:30px">
+      <div class="card"><h3>Ако нощта е кратка</h3><p>Ставай в обичайния час и не лягай много по-рано, за да „наваксаш“ – повече време в леглото разваля съня. Ако си сънлив – дрямка до 20 мин преди 15:00. Кафе не след 12:00.</p></div>
+      <div class="card"><h3>Ако HRV е под базата</h3><p>Предлага по-лек ден за тренировка, повече вода и по-ранен ритуал. Ако е три дни подред – мек въпрос за стрес и болест.</p></div>
+      <div class="card"><h3>Червени флагове</h3><p>Чести спадове на кислорода, хъркане с паузи, безсъние повече от 3 нощи седмично за месеци – съвет да говориш с лекар. Без диагнози.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="budene">
+  <div class="wrap">
+    <h2>Събуждането: меко, навреме, с план за първия час</h2>
+    <p>Сутринта е котвата на целия ритъм, затова будилникът е част от плана, а не отделна функция. Часът за ставане, който задаваш, е и часът на будилника. Цялата вечер се смята назад от него.</p>
+    <div class="wake">
+      <div class="phone" role="img" aria-label="Макет на екрана на будилника: 07:00, мелодия Изгрев, плъзгач за добро утро">
+        <div class="screen sun">
+          <div class="sbar"><span class="num">07:00</span><span>Събота</span></div>
+          <div class="wt"><span class="num">07:00</span><small>Изгрев · сила 40 % и расте</small></div>
+          <div class="sunball"></div>
+          <div class="wnote">Сън 7 ч 42 мин · 5 цикъла</div>
+          <div class="slide"><i>→</i><span>Плъзни за добро утро</span></div>
+          <div class="snz">Още 9 минути · само веднъж</div>
+        </div>
+      </div>
+      <div>
+        <h3>Настройки на будилника</h3>
+        <div class="set" id="set"></div>
+        <h3 style="margin-top:26px">Мелодии – чуй ги</h3>
+        <p class="mute" style="font-size:15px">Създадени са от самото приложение, без чужди записи. Всяка започва от тишина и се усилва бавно. Тук примерът е съкратен до 12 секунди.</p>
+        <div class="mel" id="mel"></div>
+      </div>
+    </div>
+    <div class="three" style="margin-top:30px">
+      <div class="card"><h3>Защо мелодия, а не звън</h3><p>Резкият звук стряска и засилва сънената инерция – мътните 15–30 минути след ставане. Мелодичните будилници се свързват с по-бодро събуждане (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0215788">McFarlane и др., 2020, PLOS ONE</a>). Плавното усилване и „изгревът“ на екрана правят прехода още по-мек.</p></div>
+      <div class="card"><h3>Будене в края на цикъл</h3><p>Цикълът е около 90 минути. Вечер приложението подсказва: „Легни до 23:15 – ще станеш в края на 5-ия цикъл.“ Часовниците не подават фазите в реално време към други приложения. Затова „умното“ будене по фази остава за часовника, ако го има – Унес само ти напомня да го включиш.</p></div>
+      <div class="card"><h3>Първият час</h3><p>След като спреш будилника: чаша вода, дневна светлина 10–30 мин (с таймер), движение. После 3 докосвания за „как се наспа“. Кафето – по-добре след като си се разсънил, а не веднага.</p></div>
+    </div>
+    <p class="mute" style="margin-top:18px">Техника: точен будилник през системния AlarmManager (показва се и в лентата горе), звук по канала за аларми – звъни и на безшумен режим, екран върху заключването. На Xiaomi приложението ще те преведе да разрешиш автостарт и работа на заден план, иначе системата може да го спре.</p>
+  </div>
+</section>
+
+<section class="band" id="vizia">
+  <div class="wrap">
+    <h2>Визия: меко, заоблено, живо – и тъмно, когато трябва</h2>
+    <p>Защо такива цветове. Синята светлина (около 460–480 nm) потиска мелатонина най-силно, а топлата и червената – най-слабо. Затова вечер интерфейсът става тъмен, приглушен и топъл, с малко ярки петна. Наситените, леко сиви тонове успокояват повече от чистите ярки цветове. Заоблените форми се възприемат като по-спокойни. През деня приложението е светло и свежо, защото тогава светлината ти помага.</p>
+
+    <h3 style="margin-top:28px">Циркадна тема – цветовете следват деня</h3>
+    <div class="phases">
+      <div style="background:#fbe7d6;color:#3a2340"><b>Утро</b><span>Праскова и крем · будно, топло</span></div>
+      <div style="background:#eef0fb;color:#1f2350"><b>Ден</b><span>Светло, ясно, перивинкъл акценти</span></div>
+      <div style="background:#3b2a5c;color:#f7e9ff"><b>Вечер</b><span>Слива и корал · по-малко синьо</span></div>
+      <div style="background:#120f26;color:#e8806a"><b>Нощ</b><span>Почти черно, текст в мек червен</span></div>
+    </div>
+
+    <h3 style="margin-top:34px">Три палитри за избор</h3>
+    <div class="pals" id="pals"></div>
+
+    <h3 style="margin-top:34px">Шрифтове (с кирилица)</h3>
+    <div class="type">
+      <div class="card"><span class="mute">Заглавия</span><div style="font-family:Unbounded,sans-serif;font-weight:600">Тази вечер</div><span class="mute">Unbounded – широк, мек, запомнящ се</span></div>
+      <div class="card"><span class="mute">Текст</span><div style="font-family:Onest,sans-serif">Приглуши светлината</div><span class="mute">Onest – спокоен, четлив, леко заоблен</span></div>
+      <div class="card"><span class="mute">Числа</span><div class="num">07:42 · 63 ms</div><span class="mute">JetBrains Mono – часове и стойности</span></div>
+    </div>
+
+    <h3 style="margin-top:34px">Форма и движение</h3>
+    <div class="kg">
+      <div class="card"><b>Заобляния</b><p class="mute">Карти 28, бутони и хапчета – напълно кръгли, иконки рисувани с плътна мека линия. Сенки меки и цветни, не сиви.</p></div>
+      <div class="card"><b>Пружинни анимации</b><p class="mute">Циферблатът се завърта до „сега“ при отваряне. Стъпките на ритуала се сменят с плъзгане и лека вибрация. Отметнатото „пада“ на мястото си.</p></div>
+      <div class="card"><b>Дишащо кълбо</b><p class="mute">Практиките за дишане имат кълбо, което расте и се свива в ритъма. Сутрин екранът изгрява от тъмно към праскова.</p></div>
+      <div class="card"><b>Нощно спокойствие</b><p class="mute">След отбой – никакви ярки преходи. Само бавни затихвания, яркост на минимум, червен текст.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tech">
+  <div class="wrap">
+    <h2>Как ще е направено</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Част</th><th>Решение</th><th>Защо</th></tr></thead>
+      <tbody id="tt"></tbody>
+    </table>
+    </div>
+    <p class="mute" style="margin-top:14px">Айфон-усещането (меки карти, пружини, размито стъкло) се постига изцяло в Compose. Ако все пак искаш и версия за iPhone, това е отделен проект на Swift – кажи и ще го планираме.</p>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <h2>План по етапи</h2>
+    <div class="road">
+      <div class="now"><b>0 · Концепция</b><span>Този документ. Избираш име, палитра, часовник.</span></div>
+      <div><b>1 · Дизайн</b><span>3 визуални варианта на ключовите екрани в платно. Избираш един – строим точно него.</span></div>
+      <div><b>2 · Ядро</b><span>Първо пускане, Днес с циферблат, план и известия, Лека нощ с ритуал и будилник, Наръчник, ръчен запис, обновяване.</span></div>
+      <div><b>3 · Данни</b><span>Health Connect, внос от скрийншот, Сън с анализ, оценка, лична база.</span></div>
+      <div><b>4 · Ум</b><span>Открития от данните, адаптивен план, звуци, запис на хъркане за лекаря, режим „за двама“, семеен ритуал за деца, уиджет.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="vaprosi">
+  <div class="wrap">
+    <h2>Какво ми трябва от теб</h2>
+    <div class="q">
+      <div class="card"><b>1. Часовници – решено</b><p>Amazfit, Xiaomi, Samsung, Fitbit и Garmin – през Health Connect. Huawei – със скрийншот. Без часовник – ръчно и по телефона.</p></div>
+      <div class="card"><b>2. Име и иконка</b><p>„Унес“ с иконка Фенер. Остава да избереш един от четирите варианта на фенера.</p></div>
+      <div class="card"><b>3. Палитра</b><p>Слива и праскова, Морско стъкло или Drift – нощ. Или да ги видиш първо на истински екрани в етап 1.</p></div>
+      <div class="card"><b>5. Подкастът – готово</b><p>12 поправки от д-р Чипев са в раздела „Науката“.</p></div>
+      <div class="card"><b>4. Репото</b><p>Публично (за обновяване от приложението) или частно код + отделно публично репо само за APK.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>Унес – концепция v0.3 · Разработено от Ивайло Анастасов</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* dial */
+const cues=[[7,'Светлина','#ffe7c7'],[14,'Кафе стоп','#a99cff'],[17.5,'Движение','#a99cff'],[19.5,'Вечеря','#a99cff'],[21,'Приглуши','#ff9f7c'],[21.5,'Душ','#ff9f7c'],[22,'Екрани','#ff9f7c'],[22.5,'Ритуал','#ff9f7c']];
+const C=150,R=112;
+const pt=(h,r)=>{const a=(h/24)*2*Math.PI-Math.PI/2;return[C+r*Math.cos(a),C+r*Math.sin(a)]};
+const arc=(h1,h2,r)=>{const[x1,y1]=pt(h1,r),[x2,y2]=pt(h2,r);let d=(h2-h1+24)%24;return`M${x1} ${y1}A${r} ${r} 0 ${d>12?1:0} 1 ${x2} ${y2}`};
+let s=`<circle cx="150" cy="150" r="${R}" fill="none" stroke="#2c2858" stroke-width="22"/>`;
+s+=`<path d="${arc(23,7,R)}" fill="none" stroke="url(#g)" stroke-width="22" stroke-linecap="round"/>`;
+s+=`<path d="${arc(7,21,R)}" fill="none" stroke="#ffe7c71f" stroke-width="22"/>`;
+for(let h=0;h<24;h++){const[a,b]=pt(h,R-20),[c,d]=pt(h,R-(h%6?24:30));s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#4a4480" stroke-width="2" stroke-linecap="round"/>`}
+[[0,'00'],[6,'06'],[12,'12'],[18,'18']].forEach(([h,t])=>{const[x,y]=pt(h,R-44);s+=`<text x="${x}" y="${y+4}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#8a83b8">${t}</text>`});
+cues.forEach(([h,,c])=>{const[x,y]=pt(h,R);s+=`<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#15122e" stroke-width="2"/>`});
+const now=20.7,[nx,ny]=pt(now,R),[ix,iy]=pt(now,R-34);
+s+=`<line x1="${ix}" y1="${iy}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="${nx}" cy="${ny}" r="9" fill="#fff" class="pulse"/>`;
+s+=`<text x="150" y="140" text-anchor="middle" font-family="Unbounded" font-size="30" fill="#efeaff">2:18</text><text x="150" y="162" text-anchor="middle" font-family="Onest" font-size="12" fill="#a9a2cf">до лягане</text><text x="150" y="186" text-anchor="middle" font-family="Onest" font-size="12" fill="#ffe7c7">сън 8 ч · 5 цикъла</text>`;
+$('#dial').innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a99cff"/><stop offset="1" stop-color="#f27ea5"/></linearGradient></defs>`+s;
+
+/* timeline */
+const tl=[
+['07:00','Ставане – винаги по едно и също време','До ±30 мин и в почивните дни. Това е котвата на целия ритъм.'],
+['07:00–08:00','Дневна светлина 10–30 мин','Навън, без слънчеви очила. При облачно – по-дълго. Задава часовника за вечерта.'],
+['14:00','Последно кафе','Около 9 ч преди сън. Предтренировъчни добавки – още по-рано.'],
+['до 15:00','Дрямка, ако трябва – до 20 мин','По-дълга или по-късна краде от нощния сън.'],
+['17:00–19:00','Движение','Тежките тренировки – по-рано. Късно вечер – аеробно или йога.'],
+['19:30','Вечеря (и последна цигара, ако пушиш)','3–4 ч преди сън. Лека: зеленчуци и белтък, малко хляб – иначе идва нощен глад.'],
+['21:00','Приглуши светлините','Топла светлина, лампи вместо таван. Мелатонинът тръгва нагоре.',1],
+['21:30','Топъл душ или вана','Поне час преди сън, около 10 мин. Охлаждането след това приспива.',1],
+['22:00','Екраните настрана, телефонът – извън леглото','Пречи не само светлината, а и съдържанието. Спалнята 18–22 °C, проветри, тъмнина.',1],
+['22:30','Ритуал','Пижама, зъби, легло. Списък за утре, разтягане, NSDR или дишане.',1],
+['23:00','Сън','Ако не заспиш до ~20 мин – стани, тиха дейност на слаба светлина, върни се, щом се приспи. Не гледай часа.',1]];
+$('#tl').innerHTML=tl.map(([t,b,d,r])=>`<div class="row${r?' s':''}"><div class="t">${t}</div><div class="d"></div><div><b>${b}</b><span>${d}</span></div></div>`).join('');
+
+/* icons */
+const I={
+sun:'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+temp:'<path d="M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 11v6"/>',
+cup:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/>',
+glass:'<path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3ZM12 15v6M8.5 21h7"/>',
+food:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2.5"/>',
+leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19l7-7"/>',
+run:'<circle cx="15" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v5M6 11l3-3 4 1 2 4 3 1"/>',
+bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--peach)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const kg=[
+['sun','Циркаден ритъм','±30 мин',['Постоянният час за ставане е по-важен от часа за лягане.','Сутрешна светлина 10–30 мин в първия час след събуждане.','Хронотип: „чучулига“, „сова“ или по средата – планът се измества с него.','Социален джетлаг: разликата между делник и уикенд – целта е под 1 ч.']],
+['moon','Светлина вечер','2 ч преди',['Приглушаване около 2 ч преди сън – тогава започва мелатонинът.','Топла светлина (под ~3000 K), лампи на ниско.','Екраните – поне 30–60 мин преди сън; ако трябва, нощен режим и ниска яркост.','През нощта: пълна тъмнина, при нужда слаба червена светлина.']],
+['temp','Стая и тяло','18–22 °C',['Спалнята около 18–22 °C – средата за повечето хора. Будиш се сгорещен – по-ниско.','Тялото е най-студено между 4 и 6 ч. Тогава, в REM съня, то не си регулира температурата – затова се будим от студ, ако завивката се е смъкнала.','Двойка с различни предпочитания – отделни завивки.','Топъл душ – да, но поне час преди сън, за да има време тялото да се охлади.','Влажност 40–60 %, проветряване.']],
+['cup','Кофеин','≈ 9 ч',['Чаша кафе – поне ~9 ч преди сън; предтренировъчна добавка – ~13 ч.','Полуживот около 5 ч, но варира от 2 до 10 ч според човека.','Енергийни напитки и кола – особено опасни при тийнейджъри.','Средно кофеинът отнема ~45 мин сън.']],
+['glass','Алкохол и никотин','3–4 ч',['„Една ракия“ приспива по-бързо, но разбърква структурата на съня – не се будиш отпочинал.','Отпуска мускулите и потиска дишането – засилва хъркането и апнеята.','Никотинът събужда мозъка; бездимните изделия често имат повече никотин.','Последната цигара – с вечерята.']],
+['food','Хранене','3–4 ч',['Медицинската препоръка: последно хранене 3–4 ч преди сън.','Вечерята – лека: салата, бяло месо, яйца, млечни. По-малко хляб и тестени.','Много въглехидрати вечер → втори скок на инсулина → нощен глад и „тайна вечеря“.','Ако все пак огладнееш – малко белтък: яйце, кисело мляко, шепа ядки.']],
+['leaf','Напитки','1 ч преди',['Лайка, маточина, липа, топло мляко – лек ефект, по-скоро ритуал.','Сок от кисели вишни – малки проучвания показват ефект.','„Чаша вода преди сън“ не помага – по-скоро мит.','Ставаш нощем до тоалетна често? Причината обикновено не е водата – кажи на лекар.']],
+['run','Движение','150 мин/седм.',['Редовното движение задълбочава съня.','Тежка тренировка късно (фитнес, футбол в 22:00) вдига хормоните на стреса и забавя заспиването.','Вечер – по-добре аеробно; лека йога преди сън се препоръчва.','Сутрешното навън дава и светлина.']],
+['clock','Дрямка','15–20 мин',['15–20 мин е дрямка. Над 30 мин е сън през деня – не се препоръчва.','Първо: умора или сънливост? Сънливостта иска сън. Умората – почивка (NSDR, разходка), не легло.','При безсъние – без дрямки.']],
+['bed','Колко и как','7–9 ч',['Възрастните имат нужда от 7–9 ч, в редовен режим.','Гледай пропорциите, не минутите: лек сън ~50–60 %, дълбок ~15 %, REM ~20 %.','Дълбокият сън е повече в първата половина на нощта, REM – във втората. Важен е целият комплект.','Часовникът смята фазите по пулса – ориентир, не диагноза.']],
+['wind','Практики преди сън','5–20 мин',['Ритуалът е сигнал за мозъка: пижама, зъби, оправено легло – всяка вечер еднакво.','NSDR / йога нидра (15 мин): сканиране на тялото и бавно издишване като през сламка.','Списък със задачите за утре (5 мин) – „остави утре за утре“.','Не гледай часа нощем – мозъкът свиква да се буди точно тогава.']],
+['moon','Мелатонин','2 ч преди',['Не е хапче за сън, а сигнал за часовника – помага да се измести ритъмът.','Пие се около 2 ч преди желания час (за 22:00 – в 20:00), не в леглото.','Не лекува безсъние; за това – лекар.']],
+['sun','При безсъние','3 нощи/седм.',['Като болест: 3 и повече лоши нощи седмично.','Не „наваксвай“ с повече време в леглото – обратното помага: по-малко време в леглото, после постепенно повече (КПТ-И).','Хората с безсъние често спят на парчета и не го усещат като сън.','Дневният знак е умора, а не сънливост.']],
+['heart','Кога към лекар','червен флаг',['Силно хъркане с паузи в дишането, сутрешно главоболие.','Чести спадове на кислорода (SpO₂) нощем.','Безсъние над 3 нощи седмично повече от 3 месеца.','Хъркането на запис помага на лекаря повече от данните за фазите.','Унес подсказва, не поставя диагнози.']]];
+const pod=[
+['Нощем – без часовник','(41:26) Гледането на часа нощем създава фиксация и мозъкът почва да се буди в същия час.','Нощният екран вече не показва час. Сутрин – без „събуди се в 2:14“, а спокойна обща картина.'],
+['Не наваксвай в леглото','(42:02) Повече време в леглото след лоша нощ е грешка. Помага обратното – по-малко, после постепенно повече.','Планът след кратка нощ пази часа за ставане. При честа безсъница – програма по КПТ-И и съвет за лекар.'],
+['Фазите в проценти','(50:26) Важни са пропорциите – около 15 % дълбок и 20 % REM, а не минутите. Часовникът е ориентир.','Анализът показва фазите в % с нормален диапазон и без тревожни числа.'],
+['Умора ≠ сънливост','(1:19:09) Умората не е нужда от сън. Дрямка над 30 мин е сън – не се препоръчва.','Бутон „Уморен или сънлив?“ – води към NSDR 15 мин или дрямка до 20 мин с будилник.'],
+['Вечеря 3–4 ч преди','(5:46, 1:31:36) Лека вечеря с белтък и зеленчуци. Въглехидратите вечер водят до нощен глад.','Подсказката за вечеря е 3–4 ч преди сън, с идеи какво да ядеш.'],
+['Хладно, но 18–22 °C','(15:07) Средата за повечето хора. В REM съня тялото не се терморегулира – завивката е важна.','Целта за спалнята е 18–22 °C, с личен съвет „отделни завивки“ за двойки.'],
+['Душът – поне час преди','(12:30) Душът е добър, но тялото трябва да има време да се охлади.','Стъпката за душ е най-рано час преди сън.'],
+['Късните тренировки','(7:05) Тежкото натоварване вечер вдига хормоните на стреса. Аеробно и йога – по-добре.','Ако часовникът отчете тежка тренировка късно, ритуалът започва с повече отпускане.'],
+['Ритуалът е сигнал','(27:00) Пижама, зъби, легло – всяко нещо казва на мозъка „време е“.','Ритуалът в Унес е еднакъв всяка вечер и включва тези малки стъпки.'],
+['Мелатонинът не приспива','(43:57) Той мести часовника и се пие ~2 ч преди желания час, не в леглото.','Нова карта в Наръчника. Без препоръки за дози.'],
+['Водата преди сън – мит','(3:05) Не помага. Честото ставане до тоалетна обикновено има друга причина.','Без подсказка „пий вода“ вечер. При често ставане – мек съвет за лекар.'],
+['Хъркането на запис','(55:58, 1:05:26) Лекарите ценят аудиозапис. Сън на една страна и отслабване помагат на част от хората.','Бъдеща функция: нощен запис на хъркането с телефона, само локално.']];
+$('#pod').innerHTML=pod.map(([t,a,b])=>`<div class="card"><h3>${t}</h3><p class="mute" style="font-size:15px">${a}</p><p style="font-size:15px;margin:0"><b style="color:var(--peach)">В Унес:</b> ${b}</p></div>`).join('');
+$('#kg').innerHTML=kg.map(([i,t,f,l])=>`<div class="card"><h3>${ico(i)}${t}</h3><span class="fig">${f}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const dt=[
+['Сесия на съня и фази (лек, дълбок, REM, будност)','Продължителност, ефективност, време за заспиване, регулярност','„Снощи заспа в 00:20 – тази вечер ритуалът ще започне 20 мин по-рано.“'],
+['HRV (RMSSD)','Възстановяване спрямо личната база','„HRV е 18 % под обичайното – днес лека тренировка.“'],
+['Пулс в покой','Умора, стрес, начало на болест','„Пулсът е 6 удара над нормалния – повече вода и по-ранен сън.“'],
+['SpO₂ и дишане','Качество на дишането нощем','„Имаше няколко спада – ако се повтарят, говори с лекар.“'],
+['Стъпки и тренировки','Колко и кога се движиш','„Тренировка в 21:30 – дай си час преди лягане.“'],
+['Температура на кожата (ако я има)','Отклонения от нормата','„Температурата е по-висока – стаята може да е топла.“']];
+$('#dt').innerHTML=dt.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const bars=[['Продължителност',30],['Регулярност',25],['Ефективност',15],['Дълбок + REM',15],['Възстановяване (HRV, пулс)',15]];
+$('#bars').innerHTML=bars.map(([n,v])=>`<div class="bar"><span>${n}</span><div><i style="width:${v/30*100}%"></i></div><span class="num">${v}</span></div>`).join('')+'<p class="mute" style="margin:6px 0 0;font-size:14px">Тегла в точки от 100 – начална идея, ще се настрои.</p>';
+
+const pals=[
+{n:'Слива и праскова',d:'Препоръчвам. Топло, меко, нощно, без да е тежко. Прасковата е акцентът за главния бутон.',bg:'#1b1638',s:'#2b2452',ink:'#f2ecff',m:'#a69fd0',a:'#ff9f7c',a2:'#b3a4ff',bt:'#2a1626',sw:[['#1b1638','фон'],['#2b2452','карти'],['#b3a4ff','втори'],['#ff9f7c','акцент']]},
+{n:'Морско стъкло',d:'По-хладно и свежо. Дълбоко синьо-зелено с коралов акцент. Много спокойно.',bg:'#0f1f26',s:'#17303a',ink:'#e9f6f5',m:'#8fb3b4',a:'#ff7b6b',a2:'#7fd1c7',bt:'#2a0f0c',sw:[['#0f1f26','фон'],['#17303a','карти'],['#7fd1c7','втори'],['#ff7b6b','акцент']]},
+{n:'Drift – нощ',d:'Изведена от любимата ти Drift: полунощно синьо и лунно бяло, оранжевото – смекчено, за да не крещи нощем.',bg:'#060c33',s:'#121a4a',ink:'#f2f2f2',m:'#9aa1c9',a:'#ff7a45',a2:'#c9cdf0',bt:'#1f0a02',sw:[['#060c33','фон'],['#121a4a','карти'],['#f2f2f2','втори'],['#ff7a45','акцент']]}];
+$('#pals').innerHTML=pals.map(p=>`<div class="pal">
+<div class="mini" style="background:${p.bg};color:${p.ink}">
+<div class="h">Тази вечер</div>
+<div class="ring" style="background:conic-gradient(${p.a2} 0 33%,${p.s} 33% 100%)"><style></style></div>
+<div class="ln" style="background:${p.s}"><span style="width:22px;height:22px;border-radius:8px;background:${p.a}"></span><span>Приглуши · <span style="color:${p.m}">21:00</span></span></div>
+<div class="btn" style="background:${p.a};color:${p.bt}">Отбой</div>
+</div>
+<h3>${p.n}</h3><p class="mute" style="font-size:15px">${p.d}</p>
+<div class="sw">${p.sw.map(([c,l])=>`<span style="background:${c};box-shadow:inset 0 0 0 1px #ffffff22"><small>${c}<br>${l}</small></span>`).join('')}</div>
+<div style="height:34px"></div>
+</div>`).join('');
+document.querySelectorAll('.mini .ring').forEach((r,i)=>r.style.setProperty('--x',pals[i].bg));
+const st=document.createElement('style');st.textContent=pals.map((p,i)=>`.pal:nth-child(${i+1}) .ring::after{background:${p.bg}}`).join('');document.head.appendChild(st);
+
+const tt=[
+['Платформа','Нативно Android: Kotlin + Jetpack Compose','Изглежда и се движи като истинско приложение; работи на Xiaomi'],
+['Данни от часовника','Health Connect (само четене)','Един вход за почти всички марки часовници'],
+['Скрийншоти','ML Kit разпознаване на текст, на устройството','Без интернет, данните не излизат от телефона'],
+['Известия','AlarmManager + повторно планиране след рестарт','Работят и при затворено приложение'],
+['Съхранение','Локално на телефона (JSON / Room за нощите)','Без акаунт, без облак, без проследяване'],
+['Звуци','Генериран бял, розов и кафяв шум + няколко записа','Малък размер, без лицензни проблеми'],
+['Обновяване','От GitHub Releases, вътре в приложението','Нова версия с бележки и лента за напредък'],
+['Билд','GitHub Actions → APK при всеки push','bg.anastasov.unes']];
+$('#tt').innerHTML=tt.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+const set=[['Час за ставане','07:00 делник · 08:00 почивен'],['Мелодия','Изгрев'],['Плавно усилване','от тишина до 70 % за 2 мин'],['Изгрев на екрана','20 мин преди'],['Вибрация','след 1 мин, ако още спиш'],['Отлагане','изключено · или веднъж за 9 мин'],['Сутрешен ритуал','вода, светлина, 3 въпроса'],['Своя мелодия','избери файл от телефона']];
+$('#set').innerHTML=set.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+const mel=[['izgrev','Изгрев','бавни възходящи тонове'],['kamb','Камбанки','кристални, редки'],['piano','Утринно пиано','топли акорди'],['vylni','Вълни','шум на море и тих тон'],['ptici','Птици','чуруликане на зазоряване']];
+$('#mel').innerHTML=mel.map(([k,n,d])=>`<button id="m-${k}" data-m="${k}" aria-pressed="false"><i>▶</i><span>${n}<small>${d}</small></span></button>`).join('');
+let ac=null,cur=null,stopT=0;
+const stop=()=>{if(cur){try{cur.close()}catch(e){}}cur=null;clearTimeout(stopT);document.querySelectorAll('.mel button').forEach(b=>{b.setAttribute('aria-pressed','false');b.querySelector('i').textContent='▶'})};
+const P=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];
+const tone=(c,out,f,t,d,type='sine',v=.25)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.04);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.05)};
+const play=k=>{stop();const c=new (window.AudioContext||window.webkitAudioContext)();cur=c;const m=c.createGain();m.gain.setValueAtTime(.0001,c.currentTime);m.gain.exponentialRampToValueAtTime(.8,c.currentTime+9);m.connect(c.destination);const t0=c.currentTime+.05;
+if(k==='izgrev'){for(let i=0;i<24;i++){tone(c,m,P[i%10]*(i>=10?1:1),t0+i*.5,2.2,'triangle',.18);if(i%4===0)tone(c,m,P[0]/2*(1+(i%8?0.5:0)),t0+i*.5,3,'sine',.15)}}
+if(k==='kamb'){for(let i=0;i<16;i++){const f=P[(i*7)%10]*2,t=t0+i*.72+(i%3)*.12;tone(c,m,f,t,2.6,'sine',.16);tone(c,m,f*2.76,t,1.2,'sine',.05)}}
+if(k==='piano'){const ch=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,329.63],[196,246.94,293.66,392]];ch.forEach((a,j)=>{for(let r=0;r<2;r++)a.forEach((f,n)=>{const t=t0+j*3+r*1.5+n*.18;tone(c,m,f,t,2.6,'triangle',.14);tone(c,m,f*2,t,1.4,'sine',.03)})})}
+if(k==='vylni'){const len=c.sampleRate*12,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const g=c.createGain();g.gain.value=.3;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.12;lg.gain.value=.25;lfo.connect(lg).connect(g.gain);s.connect(f).connect(g).connect(m);s.start(t0);lfo.start(t0);[196,293.66].forEach(fq=>{const o=c.createOscillator(),og=c.createGain();o.frequency.value=fq;og.gain.value=.04;o.connect(og).connect(m);o.start(t0);o.stop(t0+12)})}
+if(k==='ptici'){for(let i=0;i<22;i++){const t=t0+i*.5+Math.random()*.3,o=c.createOscillator(),g=c.createGain(),b=2200+Math.random()*1600;o.frequency.setValueAtTime(b,t);o.frequency.exponentialRampToValueAtTime(b*1.5,t+.07);o.frequency.exponentialRampToValueAtTime(b*.9,t+.14);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.02);g.gain.linearRampToValueAtTime(0,t+.16);o.connect(g).connect(m);o.start(t);o.stop(t+.2)}}
+const b=$('#m-'+k);b.setAttribute('aria-pressed','true');b.querySelector('i').textContent='■';stopT=setTimeout(stop,12500)};
+$('#mel').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.getAttribute('aria-pressed')==='true'){stop();return}try{play(b.dataset.m)}catch(err){stop()}});
+}
+</script>
+</body>
+</html>
