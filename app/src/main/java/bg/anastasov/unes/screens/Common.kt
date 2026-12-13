@@ -205,12 +205,12 @@ fun Wheel(values: List<Int>, value: Int, label: (Int) -> String, onChange: (Int)
     LaunchedEffect(center, st.isScrollInProgress) {
         if (!st.isScrollInProgress) values.getOrNull(center)?.let { if (it != cur) cb(it) }
     }
-    Box(Modifier.height(itemH * 3).width((big * 1.75).dp)) {
+    Box(Modifier.height(itemH * 3).width((big * 1.9).dp)) {
         LazyColumn(state = st, flingBehavior = fling, contentPadding = PaddingValues(vertical = itemH), horizontalAlignment = Alignment.CenterHorizontally) {
             items(values.size) { i ->
                 val sel = i == center
                 Box(Modifier.height(itemH).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    T(label(values[i]), if (sel) big.sp else small.sp, if (sel) U.text else U.track, 600, Display, align = TextAlign.Center)
+                    T(label(values[i]), if (sel) big.sp else small.sp, if (sel) U.text else U.track, 600, Display, align = TextAlign.Center, maxLines = 1)
                 }
             }
         }
@@ -222,7 +222,7 @@ fun Wheel(values: List<Int>, value: Int, label: (Int) -> String, onChange: (Int)
 fun TimeWheels(min: Int, big: Int = 72, small: Int = 30, onChange: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center, modifier = Modifier.fillMaxWidth()) {
         Wheel((0..23).toList(), min / 60, { "%02d".format(it) }, { onChange(it * 60 + min % 60) }, big, small)
-        T(":", (big * 0.83).sp, U.peach, 600, Display)
+        T(":", (big * 0.7).sp, U.peach, 600, Display)
         Wheel((0..55 step 5).toList(), (min % 60) / 5 * 5, { "%02d".format(it) }, { onChange((min / 60) * 60 + it) }, big, small)
     }
 }
