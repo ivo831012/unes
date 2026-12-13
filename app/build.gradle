@@ -21,9 +21,9 @@ android {
         release {
             if (ksFile.exists()) {
                 storeFile ksFile
-                storePassword System.getenv('UNES_KEY_PASS') ?: ''
+                storePassword System.getenv('UNES_KEY_PASS') ?: 'unes-sleep'
                 keyAlias 'unes'
-                keyPassword System.getenv('UNES_KEY_PASS') ?: ''
+                keyPassword System.getenv('UNES_KEY_PASS') ?: 'unes-sleep'
             }
         }
     }
@@ -32,7 +32,7 @@ android {
         release {
             minifyEnabled false
             // без ключ (напр. при проверка) се подписва с временен debug ключ
-            signingConfig ksFile.exists() && System.getenv('UNES_KEY_PASS') ? signingConfigs.release : signingConfigs.debug
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
         }
     }
 
